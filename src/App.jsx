@@ -9,6 +9,11 @@ import { Routes, Route } from 'react-router-dom'
 import { Dashboard } from './dashboard'
 import { Shop } from './shop'
 import { Layout } from './layout'
+import { Contact } from './contact'
+import ProductDetail from './product'
+import { OrderHistory } from './orderprofile'
+import { AI } from './ai'
+
 
 const stripepromise = loadStripe("pk_test_51U2sPe1UEJSS0C3EPEOhNUv81WyMrtw2CdPWiWhhLqNSj70a1REx40CnXpakceCt9MjiuunRg5OHK0U6XuJeOo8C009uOg1Qhu")
 function App() {
@@ -23,6 +28,10 @@ function App() {
           <Route element={<Layout />}>
             <Route path='/' element={<Front />}></Route>
             <Route path='/shop' element={<Shop />}></Route>
+            <Route path='/contact' element={<Contact />}></Route>
+            <Route path='product/:id' element={<ProductDetail />}></Route>
+            <Route path='/orderhistory' element={<OrderHistory />}></Route>
+            <Route path="/dashboard" element={<Dashboard />}></Route>
           </Route>
 
 
@@ -32,7 +41,8 @@ function App() {
           <Route path='dashboard' element={<Dashboard />}></Route>
 
         </Routes>
-      </Elements>
+        <AI />
+      </Elements >
     </>
   )
 }

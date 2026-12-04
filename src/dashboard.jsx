@@ -12,6 +12,57 @@ export function Dashboard() {
     const [order, setorder] = useState([]);
     const [loading, setLoading] = useState(true);
     const [searchparam, setparams] = useSearchParams();
+    const [showadd, setshowadd] = useState(false)
+    const [product, setproduct] = useState({
+        name: "",
+        price: "",
+        description: "",
+        type: "",
+        stock: "",
+        image: ""
+    })
+
+    const handelproduct = (e) => {
+        setproduct({ ...product, [e.target.name]: e.target.value })
+    }
+
+    const handelimage = (e) => {
+        setproduct({ ...product, image: e.target.files[0] })
+    }
+
+    const addproduct = async () => {
+        try {
+            const formData = new FormData();
+            formData.append("name", product.name);
+            formData.append("price", product.price);
+            formData.append("type", product.type); // Pehle yahan product.price tha, usay theek kar diya hai
+            formData.append("description", product.description);
+            formData.append("stock", product.stock);
+            formData.append("image", product.image); // Ye aapka File object hai jo handelimage se aaya
+
+            const res = await axios.post("http://localhost:3000/link/add", formData, {
+                withCredentials: true,
+            });
+
+            console.log("all ok product is add");
+            console.log(res.data);
+            alert("product is add");
+
+            // Form reset aur modal band karne ke liye:
+            setproduct({
+                name: "",
+                price: "",
+                description: "",
+                type: "",
+                stock: "",
+                image: ""
+            });
+            setshowadd(false);
+        } catch (error) {
+            console.log(error.response?.data || error.message);
+        }
+    };
+
 
     const shipping = searchparam.get("tab") || "needship";
 
@@ -84,6 +135,22 @@ export function Dashboard() {
                         </svg>
                         Home
                     </Link>
+                    <div className="flex shrink-0 items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={() => setshowadd(true)}
+                            className="inline-flex items-center gap-1.5 rounded-md bg-stone-900 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-stone-700"
+                        >
+                            + Add product
+                        </button>
+
+                        <Link
+                            to="/"
+                            className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-stone-200 bg-white px-3 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900"
+                        >
+                            {/* aap ka purana svg aur "Home" yahin rahega */}
+                        </Link>
+                    </div>
                 </header>
 
                 <nav className="mb-6 flex gap-1 border-b border-stone-200">
@@ -105,6 +172,7 @@ export function Dashboard() {
                             </button>
                         );
                     })}
+
                 </nav>
 
                 {loading ? (
@@ -131,7 +199,10 @@ export function Dashboard() {
                                             <p className="text-xs uppercase tracking-wide text-stone-400">
                                                 Amount
                                             </p>
-                                            <p className="mt-0.5 font-medium">
+                                            {item.items.map((it) => (
+                                                <p className="font-medium text-gray-600">{it.name}</p>
+                                            ))}
+                                            <p className="mt-0.5 font-medium ">
                                                 ${item.totalamount}
                                             </p>
                                         </div>
@@ -179,6 +250,100 @@ export function Dashboard() {
                     </div>
                 )}
             </div>
+            {showadd && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
+                    <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
+                        <div className="mb-4 flex items-center justify-between">
+                            <h2 className="text-lg font-semibold tracking-tight">Add product</h2>
+                            <button
+                                type="button"
+                                onClick={() => setshowadd(false)}
+                                className="rounded p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700"
+                                aria-label="Close"
+                            >
+                                ✕
+                            </button>
+                        </div>
+
+                        <div className="flex flex-col gap-3">
+                            <input
+                                type="text"
+                                name="name"
+                                value={product.name}
+                                onChange={handelproduct}
+                                placeholder="Product name"
+                                className="rounded-md border border-stone-300 px-3 py-2 text-sm outline-none focus:border-stone-900"
+                            />
+
+                            <div className="flex gap-3">
+                                <input
+                                    type="number"
+                                    name="price"
+                                    value={product.price}
+                                    onChange={handelproduct}
+                                    placeholder="Price"
+                                    className="w-1/2 rounded-md border border-stone-300 px-3 py-2 text-sm outline-none focus:border-stone-900"
+                                />
+                                <input
+                                    type="number"
+                                    name="stock"
+                                    value={product.stock}
+                                    onChange={handelproduct}
+                                    placeholder="Stock"
+                                    className="w-1/2 rounded-md border border-stone-300 px-3 py-2 text-sm outline-none focus:border-stone-900"
+                                />
+                            </div>
+
+                            <select
+                                name="type"
+                                value={product.type}
+                                onChange={handelproduct}
+                                defaultValue=""
+                                className="rounded-md border border-stone-300 px-3 py-2 text-sm outline-none focus:border-stone-900"
+                            >
+                                <option value="" disabled>Category</option>
+                                <option value="men">Men</option>
+                                <option value="women">Women</option>
+                                <option value="kid">Kids</option>
+                            </select>
+
+                            <textarea
+                                name="description"
+                                value={product.description}
+                                onChange={handelproduct}
+                                rows={3}
+                                placeholder="Description"
+                                className="resize-none rounded-md border border-stone-300 px-3 py-2 text-sm outline-none focus:border-stone-900"
+                            />
+
+                            <input
+                                type="file"
+                                name="image"
+                                onChange={handelimage}
+                                accept="image/*"
+                                className="text-sm text-stone-600 file:mr-3 file:rounded-md file:border-0 file:bg-stone-100 file:px-3 file:py-2 file:text-sm file:font-medium file:text-stone-700 hover:file:bg-stone-200"
+                            />
+                        </div>
+
+                        <div className="mt-5 flex justify-end gap-2">
+                            <button
+                                type="button"
+                                onClick={() => setshowadd(false)}
+                                className="rounded-md border border-stone-200 px-3.5 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => addproduct()}
+                                className="rounded-md bg-stone-900 px-3.5 py-2 text-sm font-medium text-white hover:bg-stone-700"
+                            >
+                                Save product
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

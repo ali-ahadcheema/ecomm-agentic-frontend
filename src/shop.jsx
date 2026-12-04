@@ -2,14 +2,32 @@ import { useState, useEffect } from "react";
 import { ChevronRight, ChevronDown, SearchSlash } from "lucide-react";
 import { Search } from "lucide-react";
 import { useSearchParams, } from "react-router-dom";
-import { Star, StarHalf } from "lucide-react";
 import axios from "axios";
+import { useAuth } from "./context";
+import { useNavigate } from "react-router-dom";
+
+const colors = [
+    { name: "black", hex: "#0d0d0d" },
+    { name: "navy", hex: "#1f2d5c" },
+    { name: "orange", hex: "#f0ad4e" },
+    { name: "gray", hex: "#645f6b" },
+    { name: "olive", hex: "#505a45" },
+    { name: "pink", hex: "#e8b4c0" },
+    { name: "purple", hex: "#d6c0dc" },
+    { name: "red", hex: "#ee1c25" },
+    { name: "white", hex: "#ffffff" },
+]
 
 export function Shop() {
 
     const [drop, setdrop] = useState(null)
     const [categry, typecategory] = useState([])
     const [searchParams, setSearchParams] = useSearchParams();
+    const [count, setcount] = useState(1)
+
+
+
+    const navigate = useNavigate()
 
 
     const checkfilter = (key, value) => {
@@ -47,9 +65,36 @@ export function Shop() {
         setdrop(drop === name ? null : name)
     }
 
+    const nextpage = async (tr) => {
+        try {
+            let newpage
+            if (tr == "next") {
+                newpage = count + 1
+            }
+            else if (tr === "prv") {
+                newpage = count - 1
+            }
+            else {
+                newpage = pr
+            }
+
+            const respo = await axios.get("http://localhost:3000/link/skip", {
+                params: { number: newpage }
+            })
+            setcount(newpage)
+            typecategory(respo.data)
+        }
+        catch (error) {
+            console.log(error.message)
+        }
+
+    }
+
 
     return (
         <>
+
+
             <div className="w-full h-18 bg-[#F3F2EE] ">
                 <h1 className="text-xl font-bold ml-4">SHOP</h1>
                 <div className="flex gap-2 text-center ml-4 ">
@@ -61,16 +106,16 @@ export function Shop() {
             <div className="flex items-center justify-around">
                 <div className="relative mt-4">
                     <input type="text" placeholder="Search..." className="border ml-1  h-10 w-64 pl-4 pr-10 outline-none" />
-                    <Search className="h-5 w-5 absolute right-3 top-1/2 -translate-y-1/2 text-gray-500" />
+                    <Search className="h-5 w-5 absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 " />
                 </div>
-                <p className="font-stretch-normal">showing result</p>
-                <button className="font-stretch-normal" > sort price:</button>
+                <p className=" hidden sm:block font-medium font-stretch-normal ">showing result</p>
+                <button className=" hidden sm:block font-medium font-stretch-normal " > sort price: 100$ - 500$</button>
             </div >
 
             {/*dropdown*/}
-            < div className="  mt-6  grid  grid-cols-4" >
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-4">
                 <div className="col-span-1 ml-10 gap-2  ">
-                    <button className=" flex justify-around gap-5 items-center cursor-pointer  font-medium" onClick={() => toggel("categories")}>CATEGORIES  <ChevronDown className="h-8 w-6 " /></button>
+                    <button className=" flex justify-around gap-9.5 items-center cursor-pointer  font-medium" onClick={() => toggel("categories")}>CATEGORIES  <ChevronDown className="h-8 w-6 " /></button>
 
                     <div className={`grid transition-all duration-300 ease-in-out ${drop === "categories" ? "grid-rows-[1fr] opacity-100 mt-2" : "grid-rows-[0fr] opacity-0"}`} >
                         <div className="overflow-hidden flex flex-col gap-1 pl-4">
@@ -88,7 +133,7 @@ export function Shop() {
                         </div>
                     </div>
 
-                    <button className=" flex justify-around items-center cursor-pointer gap-5 font-medium" onClick={() => toggel("price")}>FILTER PRICE <ChevronDown className="h-8 w-6 " /></button>
+                    <button className=" flex justify-around items-center cursor-pointer gap-9 font-medium" onClick={() => toggel("price")}>FILTER PRICE <ChevronDown className="h-8 w-6 " /></button>
                     <div className={`grid transition-all duration-300 ease-in-out ${drop === "price" ? "grid-rows-[1fr] opacity-100 mt-2" : "grid-rows-[0fr] opacity-0"}`} >
                         <div className="overflow-hidden flex flex-col gap-1 pl-4">
                             <button onClick={() => checkfilter("price", 50)} className="flex justify-start items-center cursor-pointer gap-5 font-medium py-1 text-gray-700 hover:text-black">
@@ -104,36 +149,41 @@ export function Shop() {
                         </div>
 
                     </div>
-
-                    <button className=" flex justify-around items-center cursor-pointer gap-5 font-medium" onClick={() => toggel("brand")}>FILTER PRICE <ChevronDown className="h-8 w-6 " /></button>
-                    <div className={`grid transition-all duration-300 ease-in-out ${drop === "brand" ? "grid-rows-[1fr] opacity-100 mt-2" : "grid-rows-[0fr] opacity-0"}`} >
+                    <button className="flex justify-around items-center cursor-pointer gap-12 font-medium" onClick={() => toggel("brand")}>BRANDING <ChevronDown className="h-8 w-6" /></button>
+                    <div className={`grid transition-all duration-300 ease-in-out ${drop === "brand" ? "grid-rows-[1fr] opacity-100 mt-2" : "grid-rows-[0fr] opacity-0"}`}>
                         <div className="overflow-hidden flex flex-col gap-1 pl-4">
-                            <button className="flex justify-start items-center cursor-pointer gap-5 font-medium py-1 text-gray-700 hover:text-black">
-                                GUCCI
-                            </button>
-                            <button className="flex justify-start items-center cursor-pointer gap-5 font-medium py-1 text-gray-700 hover:text-black">
-                                LUIS
-                            </button>
-                            <button className="flex justify-start items-center cursor-pointer gap-5 font-medium py-1 text-gray-700 hover:text-black">
-                                HERMES
-                            </button>
+                            <button className="flex justify-start items-center cursor-pointer gap-5 font-medium py-1 text-gray-700 hover:text-black">GUCCI</button>
+                            <button className="flex justify-start items-center cursor-pointer gap-5 font-medium py-1 text-gray-700 hover:text-black">LUIS</button>
+                            <button className="flex justify-start items-center cursor-pointer gap-5 font-medium py-1 text-gray-700 hover:text-black">HERMES</button>
+                            <div className="border-t w-40 border-gray-300 my-4"></div>
                         </div>
-                        <div className="border-t w-40  border-gray-300 my-4 "></div>
                     </div>
+                    <button className="flex justify-around items-center cursor-pointer gap-17 font-medium" onClick={() => toggel("tag")}>COLORS <ChevronDown className="h-8 w-6" /></button>
+                    <div className={`grid transition-all duration-300 ease-in-out ${drop === "tag" ? "grid-rows-[1fr] opacity-100 mt-2" : "grid-rows-[0fr] opacity-0"}`}>
+                        <div className="overflow-hidden flex flex-col">
+                            <div className="flex flex-row flex-wrap gap-2 pl-4">
+                                {colors.map((c) => (
+                                    <button key={c.name} style={{ backgroundColor: c.hex }} className="h-10 w-10 rounded-full cursor-pointer border border-gray-200 shadow-sm" aria-label={c.name} />
+                                ))}
+                            </div>
+                            <div className="border-t w-40 border-gray-300 my-4"></div>
+                        </div>
+                    </div>
+
                 </div >
 
                 {/*second grid for products*/}
-                <div className="col-span-3 ml-2 flex flex-wrap items-center gap-10">
+                <div className="md:col-span-3 px-2 md:ml-2 grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-10">
 
 
                     {categry.map((item) => (
-                        <div className="group w-56 flex flex-col gap-1 mb-4" key={item._id}>
+
+                        <div className="group w-full flex flex-col gap-1 mb-4" key={item._id}>
 
                             {/* Image Container */}
-                            <div className="h-60 w-56 bg-[#F3F2F8] overflow-hidden flex items-center justify-center rounded-md">
+                            <div className="aspect-square w-full bg-[#F3F2F8] overflow-hidden flex items-center justify-center rounded-md">
                                 <img className="h-full w-full object-cover" src={item.image} alt={item.name} />
                             </div>
-
                             {/* Name aur Buttons ka Interactive Container */}
                             <div className="relative h-7 overflow-hidden my-1 w-full">
 
@@ -147,12 +197,11 @@ export function Shop() {
                                 <div className="absolute inset-0 flex gap-2 transition-all duration-300 ease-in-out opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0">
 
                                     {/* Add to Cart Button */}
-                                    <button className="flex-1 bg-black text-white text-[10px] font-semibold py-1 rounded shadow-sm cursor-pointer hover:bg-gray-800 text-center transition-colors">
+                                    <button onClick={() => navigate(`/product/${item._id}`)} className="flex-1 bg-black text-white text-[10px] font-semibold py-1 rounded shadow-sm cursor-pointer hover:bg-gray-800 text-center transition-colors">
                                         + CART
                                     </button>
 
-                                    {/* Buy Now / Order Button */}
-                                    <button className="flex-1 bg-emerald-600 text-white text-[10px] font-semibold py-1 rounded shadow-sm cursor-pointer hover:bg-emerald-700 text-center transition-colors">
+                                    <button onClick={() => navigate(`/product/${item._id}`)} className="flex-1 bg-emerald-600 text-white text-[10px] font-semibold py-1 rounded shadow-sm cursor-pointer hover:bg-emerald-700 text-center transition-colors">
                                         BUY NOW
                                     </button>
 
@@ -174,11 +223,14 @@ export function Shop() {
                         </div>
                     ))}
 
-
                 </div>
 
-
             </div >
+            <div className=" font-bold mb-3 flex items-center justify-center gap-5 mt-8">
+                <button onClick={() => nextpage("prv")} className="cursor-pointer">PREVIOUS</button>
+                <span>{count}</span>
+                <button onClick={() => nextpage("next")} className="cursor-pointer">NEXT</button>
+            </div>
 
         </>
     )

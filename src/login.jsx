@@ -2,6 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 import { useAuth } from "./context";
 import { useNavigate } from "react-router-dom";
+import { FcGoogle } from "react-icons/fc";
 
 export function Login() {
     const [form, setform] = useState({
@@ -39,6 +40,8 @@ export function Login() {
         });
     };
 
+
+
     return (
         <div className="min-h-screen flex items-center justify-center bg-[#faf9f7] px-4">
             <div className="bg-white  rounded-2xl shadow-sm p-10 w-full max-w-sm">
@@ -46,15 +49,13 @@ export function Login() {
                 <p className="text-gray-500 text-sm mb-8">Welcome back, please enter your details.</p>
 
                 <form onSubmit={handllogin} className="flex flex-col gap-4">
-                    <input
-                        className="border border-gray-200 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-gray-400 transition"
+                    <input className="border border-gray-200 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-gray-400 transition"
                         placeholder="Email"
                         type="text"
                         name="email"
                         onChange={handel}
                     />
-                    <input
-                        className="border border-gray-200 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-gray-400 transition"
+                    <input className="border border-gray-200 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-gray-400 transition"
                         placeholder="Password"
                         type="password"
                         name="password"
@@ -67,6 +68,11 @@ export function Login() {
                         Login
                     </button>
                 </form>
+                <button onClick={() => (window.location.href = "http://localhost:3000/link/auth/googlesign")} className="flex items-center mt-3 justify-center gap-3 w-full border border-gray-300 rounded-md py-2.5 bg-white hover:bg-gray-50 cursor-pointer transition-colors" >
+                    <FcGoogle className="h-5 w-5" />
+                    <span className="font-medium text-gray-700">Continue with Google</span>
+                </button>
+                <p className="mt-5">if you dont have account ? <button onClick={() => navigate("/sign")} className="text-red-600 font-medium">SIGNUP</button></p>
                 <p className="text-gray-500 text-sm mt-5">{message}</p>
             </div>
         </div>
