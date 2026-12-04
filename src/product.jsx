@@ -35,7 +35,7 @@ export default function ProductDetail() {
     useEffect(() => {
         const fetchproduct = async () => {
             try {
-                const res = await axios.get(`http://localhost:3000/link/prdetail/${id}`);
+                const res = await axios.get(`${import.meta.env.VITE_API}link/prdetail/${id}`);
                 setproduct(res.data);
             } catch (err) {
                 console.log(err.message);
@@ -50,7 +50,7 @@ export default function ProductDetail() {
         if (!user) return navigate("/login");
         try {
             await axios.post(
-                "http://localhost:3000/link/addcart",
+                `${import.meta.env.VITE_API}link/addcart`,
                 { userId: user._id, productId: id, quantity: qty },
                 { withCredentials: true }
             );
@@ -64,13 +64,13 @@ export default function ProductDetail() {
         if (!user) return navigate("/login");
         try {
             const response = await axios.post(
-                "http://localhost:3000/link/addorder",
+                `${import.meta.env.VITE_API}link/addorder`,
                 { userId: user._id, productId: id, quantity: qty },
                 { withCredentials: true }
             );
 
             const stripepayment = await axios.post(
-                "http://localhost:3000/link/payment/create",
+                `${import.meta.env.VITE_API}link/payment/create`,
                 { orderId: response.data._id },
                 { withCredentials: true }
             );

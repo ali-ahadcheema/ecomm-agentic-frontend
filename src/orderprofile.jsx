@@ -80,7 +80,7 @@ export function OrderHistory() {
     useEffect(() => {
         async function fetch() {
             try {
-                const res = await axios.get("http://localhost:3000/link/myorders", {
+                const res = await axios.get(`${import.meta.env.VITE_API}link/myorders`, {
                     withCredentials: true
                 })
                 setorders(res.data)

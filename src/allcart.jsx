@@ -28,7 +28,7 @@ export function Cart() {
     const stripe = useStripe()
     const elements = useElements()
     useEffect(() => {
-        axios.get("http://localhost:3000/link/allcart", {
+        axios.get(`${import.meta.env.VITE_API}link/allcart`, {
             withCredentials: true
         })
             .then((res) => {
@@ -45,13 +45,13 @@ export function Cart() {
 
     const ordercart = async () => {
         try {
-            const response = await axios.post("http://localhost:3000/link/addorder", {
+            const response = await axios.post(`${import.meta.env.VITE_API}link/addorder`, {
                 userId: user?._id
             }, {
                 withCredentials: true
             })
 
-            const stripe = await axios.post("http://localhost:3000/link/payment/create", {
+            const stripe = await axios.post(`${import.meta.env.VITE_API}link/payment/create}`, {
                 orderId: response.data._id
             }, {
                 withCredentials: true
@@ -86,7 +86,7 @@ export function Cart() {
 
     const delcart = (id) => {
 
-        axios.delete("http://localhost:3000/link/delcart", {
+        axios.delete(`${import.meta.env.VITE_API}link/delcart`, {
             data: { productId: id },
             withCredentials: true
         }

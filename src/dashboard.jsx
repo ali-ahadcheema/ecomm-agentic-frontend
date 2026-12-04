@@ -40,7 +40,7 @@ export function Dashboard() {
             formData.append("stock", product.stock);
             formData.append("image", product.image); // Ye aapka File object hai jo handelimage se aaya
 
-            const res = await axios.post("http://localhost:3000/link/add", formData, {
+            const res = await axios.post(`${import.meta.env.VITE_API}link/add`, formData, {
                 withCredentials: true,
             });
 
@@ -68,7 +68,7 @@ export function Dashboard() {
 
     const fetching = async () => {
         setLoading(true);
-        let url = "http://localhost:3000/link/orders/admin";
+        let url = `${import.meta.env.VITE_API}link/orders/admin`;
         if (shipping === "needship") {
             url += "?status=processing&payment=paid";
         } else if (shipping === "shipped") {
@@ -93,7 +93,7 @@ export function Dashboard() {
     const changestaus = async (orderid) => {
         try {
             const res = await axios.put(
-                "http://localhost:3000/link/admin/ship",
+                `${import.meta.env.VITE_API}link/admin/ship"`,
                 { id: orderid },
                 { withCredentials: true }
             );

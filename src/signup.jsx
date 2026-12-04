@@ -19,7 +19,7 @@ export function Sign() {
 
     const sign = (e) => {
         e.preventDefault();
-        axios.post("http://localhost:3000/link/sign", {
+        axios.post(`${import.meta.env.VITE_API}link/sign`, {
             name: from.name,
             email: from.email,
             password: from.password

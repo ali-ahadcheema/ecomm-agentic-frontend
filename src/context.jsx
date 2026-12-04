@@ -8,7 +8,7 @@ export function Authprovider({ children }) {
     const [user, setuser] = useState(null)
 
     useEffect(() => {
-        axios.get("http://localhost:3000/link/me", {
+        axios.get(`${import.meta.env.VITE_API}link/me`, {
             withCredentials: true
         }).then((res) => {
             setuser(res.data.user)
@@ -24,7 +24,7 @@ export function Authprovider({ children }) {
     }
 
     const logout = () => {
-        axios.post("http://localhost:3000/link/logout", {}, {
+        axios.post(`${import.meta.env.VITE_API}link/logout`, {}, {
             withCredentials: true
         }).then(() => {
             setuser(null)

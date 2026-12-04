@@ -10,7 +10,7 @@ export function Page() {
     useEffect(() => {
         async function fetch() {
             try {
-                const pr = await axios.get("http://localhost:3000/link/products")
+                const pr = await axios.get(`${import.meta.env.VITE_API}link/products`)
                 setproduct(pr.data)
             }
             catch (error) {
@@ -24,11 +24,11 @@ export function Page() {
         setcheck(pr)
         setproduct(null)
         if (pr == "new") {
-            const res = await axios.get("http://localhost:3000/link/new")
+            const res = await axios.get(`${import.meta.env}link/new`)
             setproduct(res.data)
         }
         else if (pr == "best") {
-            const res = await axios.get("http://localhost:3000/link/products")
+            const res = await axios.get(`${import.meta.env.VITE_API}link/products`)
             setproduct(res.data)
         }
     }

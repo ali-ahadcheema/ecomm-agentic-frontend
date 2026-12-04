@@ -22,7 +22,7 @@ export function Login() {
 
     const handllogin = (e) => {
         e.preventDefault();
-        axios.post("http://localhost:3000/link/login", {
+        axios.post(`${import.meta.env.VITE_API}link/login`, {
             email: form.email,
             password: form.password
         }, {

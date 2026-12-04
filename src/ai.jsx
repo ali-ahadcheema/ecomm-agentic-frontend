@@ -17,7 +17,7 @@ export function AI() {
     async function send() {
         try {
             setloading(true)
-            const respo = await axios.post("http://localhost:3000/link/aicalling", {
+            const respo = await axios.post(`${import.meta.env.VITE_API}/link/aicalling`, {
                 prompt: input
             }, {
                 withCredentials: true
@@ -38,7 +38,7 @@ export function AI() {
         try {
             if (accept) {
                 const res = await axios.post(
-                    "http://localhost:3000/link/aiconfirm",
+                    `${import.meta.env.VITE_API}link/aiconfirm}`,
                     { confirmId: text.confirm.id, accept },
                     { withCredentials: true }
                 );

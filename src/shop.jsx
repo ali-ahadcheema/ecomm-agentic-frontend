@@ -43,7 +43,7 @@ export function Shop() {
         const fetchdata = async () => {
             try {
                 const hashfilter = type || price
-                let url = hashfilter ? "http://localhost:3000/link/category" : "http://localhost:3000/link/products"
+                let url = hashfilter ? `${import.meta.env.VITE_API}link/category` : `${import.meta.env.VITE_API}link/products`
 
                 const params = {};
                 if (type) params.type = type;
@@ -78,7 +78,7 @@ export function Shop() {
                 newpage = pr
             }
 
-            const respo = await axios.get("http://localhost:3000/link/skip", {
+            const respo = await axios.get(`${import.meta.env.VITE_API}link/skip`, {
                 params: { number: newpage }
             })
             setcount(newpage)
